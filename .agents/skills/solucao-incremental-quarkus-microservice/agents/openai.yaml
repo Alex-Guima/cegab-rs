@@ -1,0 +1,3 @@
+interface:
+  display_name: "Solucao Incremental Quarkus Microservice"
+  short_description: "Implementa novas funcionalidades, de forma incremental, em um…"

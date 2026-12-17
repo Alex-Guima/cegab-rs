@@ -1,0 +1,1 @@
+{"sourceAngular":"16.2.0","targetAngular":null,"packageManager":null,"registry":null,"currentStep":"diagnostic","checkpoints":[],"blockers":[],"risks":[],"commands":[],"results":[],"evidence":[],"tests":[],"builds":[],"rollback":{"branch":"chore/migrate-angular-16-to-latest","tag":"backup-before-angular-migration"}}

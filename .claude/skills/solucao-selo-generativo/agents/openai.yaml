@@ -1,0 +1,3 @@
+interface:
+  display_name: "Solucao Selo Generativo"
+  short_description: "Cria selos visuais generativos seeded usando p5.js, gerando…"

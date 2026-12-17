@@ -1,0 +1,4 @@
+interface:
+  display_name: "Solucao Ajustes Sonar"
+  short_description: "Corrige issues Sonar com alteracao minima e validacao"
+  brand_color: "#4E9BCD"

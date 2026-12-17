@@ -1,0 +1,3 @@
+interface:
+  display_name: "Solucao Enviar"
+  short_description: "Orquestrador do pipeline de evolução do Solucao"

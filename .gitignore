@@ -25,3 +25,6 @@ rustc-ice-*.txt
 
 # Pipeline output
 /out
+
+# Solucao (SDD): configuracao pessoal, nao versionar
+/.solucao/config.user.toml

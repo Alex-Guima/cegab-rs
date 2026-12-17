@@ -1,0 +1,3 @@
+interface:
+  display_name: "Solucao Reconstrutor"
+  short_description: "Gera um plano de reconstrução bottom-up a partir das specs do…"

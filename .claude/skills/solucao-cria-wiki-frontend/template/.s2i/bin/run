@@ -1,0 +1,19 @@
+#!/bin/bash
+
+source /opt/app-root/etc/generate_container_user
+
+set -e
+
+source ${NGINX_CONTAINER_SCRIPTS_PATH}/common.sh
+
+process_extending_files ${NGINX_APP_ROOT}/src/nginx-start ${NGINX_CONTAINER_SCRIPTS_PATH}/nginx-start
+
+#replace static values with environment variables
+if [ -n "$API_BASE_PATH" ]; then
+    sed -i "s#__API_BASE_PATH__#$API_BASE_PATH#g" /opt/app-root/src/main*.js
+fi
+
+if [ -n "$SSO_BASE_PATH" ]; then
+    sed -i "s#__SSO_BASE_PATH__#$SSO_BASE_PATH#g" /opt/app-root/src/main*.js
+fi
+exec nginx -g "daemon off;"

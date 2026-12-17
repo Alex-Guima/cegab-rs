@@ -1,0 +1,3 @@
+interface:
+  display_name: "Solucao Endpoint Incremental Postman"
+  short_description: "Incorpora, de forma incremental, os endpoints de novas classes…"

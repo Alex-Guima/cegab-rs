@@ -1,0 +1,4 @@
+interface:
+  display_name: "Solução Auditoria SQL Inject"
+  short_description: "Audita código-fonte para SQL Injection com rastreabilidade e correções."
+  brand_color: "#0067B1"

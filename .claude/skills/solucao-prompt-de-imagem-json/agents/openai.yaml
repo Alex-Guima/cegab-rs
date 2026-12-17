@@ -1,0 +1,3 @@
+interface:
+  display_name: "Solucao Prompt De Imagem Json"
+  short_description: "Elabora prompts estruturados em formato JSON para a geração de…"

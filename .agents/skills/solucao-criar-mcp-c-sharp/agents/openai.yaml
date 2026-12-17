@@ -1,0 +1,3 @@
+interface:
+  display_name: "Solucao Criar Mcp C Sharp"
+  short_description: "Cria um servidor MCP (Model Context Protocol) em C#/.NET…"

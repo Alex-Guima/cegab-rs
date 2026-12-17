@@ -1,0 +1,3 @@
+interface:
+  display_name: "Solucao Auditoria Sql Inject"
+  short_description: "auditar código-fonte de qualquer linguagem em busca de sql…"

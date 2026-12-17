@@ -1,0 +1,7 @@
+# Scripts executados no build Linux (S2I) precisam de LF.
+.s2i/bin/* text eol=lf
+*.sh text eol=lf
+
+*.ico binary
+*.png binary
+*.jpg binary

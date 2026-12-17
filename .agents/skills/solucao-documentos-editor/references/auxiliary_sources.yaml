@@ -1,0 +1,27 @@
+# Diretórios varridos pelo Publisher em auto-discovery de HTMLs auxiliares.
+# HTMLs encontrados precisam ter <meta name="solucao-category" content="..."> para serem indexados.
+
+scan_roots:
+  - path: "_solucao_sdd/"
+    description: "Specs SDD e outputs dos agentes de Descoberta e Migração."
+  - path: ".solucao/"
+    description: "Artefatos transversais do core."
+    exclude:
+      - "_solucao_documentos/"
+      - ".solucao/_config/"
+      - ".solucao/contexto/"
+
+categories:
+  - id: review
+    label: "Code Reviews"
+    description: "Annotated PRs gerados pelo solucao-avaliador e similares."
+  - id: sistema-design
+    label: "Design System"
+    description: "Living Design System do solucao-sistema-design."
+  - id: diagram
+    label: "Diagramas"
+    description: "Annotated Flowcharts e arquiteturas adicionais."
+
+limits:
+  max_depth: 6
+  timeout_seconds: 10

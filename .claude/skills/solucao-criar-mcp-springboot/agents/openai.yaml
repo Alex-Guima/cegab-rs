@@ -1,0 +1,3 @@
+interface:
+  display_name: "Solucao Criar Mcp Springboot"
+  short_description: "Cria um servidor MCP (Model Context Protocol) em Java com…"

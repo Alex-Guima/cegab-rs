@@ -1,0 +1,3 @@
+interface:
+  display_name: "Solucao Estimativa Preco"
+  short_description: "Combina profile de cobranca e size da feature ativa para…"

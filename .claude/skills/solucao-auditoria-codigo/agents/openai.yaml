@@ -1,0 +1,3 @@
+interface:
+  display_name: "Solucao Auditoria Codigo"
+  short_description: "Executa auditoria estática e contextual de segurança de código…"

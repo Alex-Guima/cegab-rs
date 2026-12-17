@@ -1,0 +1,3 @@
+interface:
+  display_name: "Solucao Auditoria"
+  short_description: "Executa a auditoria de consistência dos artefatos de…"

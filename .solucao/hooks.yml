@@ -1,0 +1,52 @@
+# hooks.yml
+# Ganchos opcionais executados antes ou depois dos skills forward do Solucao.
+#
+# Esquema por gancho:
+#   command:     comando que será sugerido (optional: true) ou exigido (optional: false)
+#   description: texto curto exibido ao usuário
+#   enabled:     true | false. Sem esse campo, vale como true.
+#   optional:    true (apresenta link clicável) | false (executa automaticamente e aguarda)
+#
+# Regras:
+#   YAML inválido aqui é tolerado: o skill segue normalmente, apenas sem ganchos.
+#   Não há DSL de condição neste arquivo. Se um gancho não deve rodar, use enabled: false.
+#
+# Por padrão, todos os ganchos chegam vazios. Adicione apenas os que fazem sentido para o seu projeto.
+
+schema-version: 1
+
+# Ganchos do /solucao-requisitos
+antes-requisitos: []
+depois-requisitos: []
+
+# Ganchos do /solucao-clarificar
+antes-clarificar: []
+depois-clarificar: []
+
+# Ganchos do /solucao-plano
+antes-plano: []
+depois-plano: []
+
+# Ganchos do /solucao-pendencia
+antes-pendencia: []
+depois-pendencia: []
+
+# Ganchos do /solucao-auditoria
+antes-auditoria: []
+depois-auditoria: []
+
+# Ganchos do /solucao-qualidade
+antes-qualidade: []
+depois-qualidade: []
+
+# Ganchos do /solucao-codificacao
+antes-codificacao: []
+depois-codificacao: []
+
+# Ganchos do /solucao-sincronizar
+antes-sincronizar: []
+depois-sincronizar: []
+
+# Ganchos do /solucao-principios
+antes-principios: []
+depois-principios: []

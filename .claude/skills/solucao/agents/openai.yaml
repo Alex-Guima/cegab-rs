@@ -1,0 +1,3 @@
+interface:
+  display_name: "Solucao"
+  short_description: "Constitui o ponto de entrada principal do Solucao"

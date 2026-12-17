@@ -1,0 +1,52 @@
+{
+  "name": "__PROJECT_NAME__",
+  "version": "0.0.0",
+  "scripts": {
+    "ng": "ng",
+    "index:content": "node --experimental-strip-types --no-warnings scripts/index-content.ts",
+    "prestart": "npm run index:content",
+    "start": "ng serve",
+    "build": "npm run index:content && ng build",
+    "prewatch": "npm run index:content",
+    "watch": "ng build --watch --configuration development",
+    "test:index": "vitest run scripts",
+    "test": "vitest run --coverage",
+    "test:ci": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "private": true,
+  "packageManager": "npm@11.8.0",
+  "overrides": {
+    "glob": "13.0.6"
+  },
+  "dependencies": {
+    "@angular/common": "19.2.19",
+    "@angular/compiler": "19.2.19",
+    "@angular/core": "19.2.19",
+    "@angular/forms": "19.2.19",
+    "@angular/platform-browser": "19.2.19",
+    "@angular/router": "19.2.19",
+    "dompurify": "^3.4.17",
+    "marked": "^18.1.1",
+    "mermaid": "^12.2.0",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0",
+    "zone.js": "~0.15.1"
+  },
+  "devDependencies": {
+    "@analogjs/vite-plugin-angular": "2.0.4",
+    "@analogjs/vitest-angular": "2.0.4",
+    "@angular-devkit/build-angular": "19.2.19",
+    "@angular/build": "19.2.19",
+    "@angular/cli": "19.2.19",
+    "@angular/compiler-cli": "19.2.19",
+    "@angular/platform-browser-dynamic": "19.2.19",
+    "@types/node": "^26.6.6",
+    "@vitest/coverage-v8": "4.1.12",
+    "jsdom": "^29.1.1",
+    "prettier": "^3.8.1",
+    "typescript": "~5.8.3",
+    "vitest": "^4.1.0",
+    "vitest-sonar-reporter": "^3.0.0"
+  }
+}

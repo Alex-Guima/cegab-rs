@@ -1,0 +1,140 @@
+{
+  "info": {
+    "name": "SIICO MCP - Unidades",
+    "description": "Endpoints de IcoMcpUnidadeResource (/api/unidade).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "codigoUnidade", "value": "0001" },
+    { "key": "siglaUf", "value": "DF" }
+  ],
+  "item": [
+    {
+      "name": "v1",
+      "item": [
+        {
+          "name": "Correspondentes da unidade",
+          "request": { "method": "GET", "header": [], "url": {
+            "raw": "{{baseUrl}}/api/unidade/v1/unidades/{{codigoUnidade}}/correspondentes",
+            "host": ["{{baseUrl}}"], "path": ["api", "unidade", "v1", "unidades", "{{codigoUnidade}}", "correspondentes"] } }
+        },
+        {
+          "name": "Vínculos da unidade",
+          "request": { "method": "GET", "header": [], "url": {
+            "raw": "{{baseUrl}}/api/unidade/v1/unidades/{{codigoUnidade}}/vinculos",
+            "host": ["{{baseUrl}}"], "path": ["api", "unidade", "v1", "unidades", "{{codigoUnidade}}", "vinculos"] } }
+        },
+        {
+          "name": "Agências por CEP",
+          "request": { "method": "GET", "header": [], "url": {
+            "raw": "{{baseUrl}}/api/unidade/v1/unidades/agenciascep/70040-010",
+            "host": ["{{baseUrl}}"], "path": ["api", "unidade", "v1", "unidades", "agenciascep", "70040-010"] } }
+        },
+        {
+          "name": "Unidade por sigla",
+          "request": { "method": "GET", "header": [], "url": {
+            "raw": "{{baseUrl}}/api/unidade/v1/unidades/por-sigla?sigla=GEPES",
+            "host": ["{{baseUrl}}"], "path": ["api", "unidade", "v1", "unidades", "por-sigla"],
+            "query": [{ "key": "sigla", "value": "GEPES" }] } }
+        },
+        {
+          "name": "Unidades por UF e nome",
+          "request": { "method": "GET", "header": [], "url": {
+            "raw": "{{baseUrl}}/api/unidade/v1/unidades/por-uf-nome?sigla-uf={{siglaUf}}&nome=Asa Sul",
+            "host": ["{{baseUrl}}"], "path": ["api", "unidade", "v1", "unidades", "por-uf-nome"],
+            "query": [{ "key": "sigla-uf", "value": "{{siglaUf}}" }, { "key": "nome", "value": "Asa Sul" }] } }
+        },
+        {
+          "name": "Unidade por número natural",
+          "request": { "method": "GET", "header": [], "url": {
+            "raw": "{{baseUrl}}/api/unidade/v1/unidades/por-numero-natural?numero-natural=12345",
+            "host": ["{{baseUrl}}"], "path": ["api", "unidade", "v1", "unidades", "por-numero-natural"],
+            "query": [{ "key": "numero-natural", "value": "12345" }] } }
+        },
+        {
+          "name": "Unidades por UF e tipo",
+          "request": { "method": "GET", "header": [], "url": {
+            "raw": "{{baseUrl}}/api/unidade/v1/unidades/por-uf-tipo?sigla-uf={{siglaUf}}&codigo-tipo-unidade=1",
+            "host": ["{{baseUrl}}"], "path": ["api", "unidade", "v1", "unidades", "por-uf-tipo"],
+            "query": [{ "key": "sigla-uf", "value": "{{siglaUf}}" }, { "key": "codigo-tipo-unidade", "value": "1" }] } }
+        },
+        {
+          "name": "Unidades por UF e localidade",
+          "request": { "method": "GET", "header": [], "url": {
+            "raw": "{{baseUrl}}/api/unidade/v1/unidades/por-uf-localidade?sigla-uf={{siglaUf}}&codigo-localidade=9701",
+            "host": ["{{baseUrl}}"], "path": ["api", "unidade", "v1", "unidades", "por-uf-localidade"],
+            "query": [{ "key": "sigla-uf", "value": "{{siglaUf}}" }, { "key": "codigo-localidade", "value": "9701" }] } }
+        },
+        {
+          "name": "Unidades por UF, localidade e bairro",
+          "request": { "method": "GET", "header": [], "url": {
+            "raw": "{{baseUrl}}/api/unidade/v1/unidades/por-uf-localidade-bairro?sigla-uf={{siglaUf}}&codigo-localidade=9701&codigo-bairro=10",
+            "host": ["{{baseUrl}}"], "path": ["api", "unidade", "v1", "unidades", "por-uf-localidade-bairro"],
+            "query": [{ "key": "sigla-uf", "value": "{{siglaUf}}" }, { "key": "codigo-localidade", "value": "9701" }, { "key": "codigo-bairro", "value": "10" }] } }
+        },
+        {
+          "name": "Unidades por UF, localidade e tipo",
+          "request": { "method": "GET", "header": [], "url": {
+            "raw": "{{baseUrl}}/api/unidade/v1/unidades/por-uf-localidade-tipo?sigla-uf={{siglaUf}}&codigo-localidade=9701&codigo-tipo-unidade=1",
+            "host": ["{{baseUrl}}"], "path": ["api", "unidade", "v1", "unidades", "por-uf-localidade-tipo"],
+            "query": [{ "key": "sigla-uf", "value": "{{siglaUf}}" }, { "key": "codigo-localidade", "value": "9701" }, { "key": "codigo-tipo-unidade", "value": "1" }] } }
+        },
+        {
+          "name": "Unidades por UF, localidade, bairro e tipo",
+          "request": { "method": "GET", "header": [], "url": {
+            "raw": "{{baseUrl}}/api/unidade/v1/unidades/por-uf-localidade-bairro-tipo?sigla-uf={{siglaUf}}&codigo-localidade=9701&codigo-bairro=10&codigo-tipo-unidade=1",
+            "host": ["{{baseUrl}}"], "path": ["api", "unidade", "v1", "unidades", "por-uf-localidade-bairro-tipo"],
+            "query": [{ "key": "sigla-uf", "value": "{{siglaUf}}" }, { "key": "codigo-localidade", "value": "9701" }, { "key": "codigo-bairro", "value": "10" }, { "key": "codigo-tipo-unidade", "value": "1" }] } }
+        },
+        {
+          "name": "Unidades por localidade e penhor",
+          "request": { "method": "GET", "header": [], "url": {
+            "raw": "{{baseUrl}}/api/unidade/v1/unidades/por-uf-localidade-penhor?sigla-uf={{siglaUf}}&localidade=Brasilia&possui-penhor=S",
+            "host": ["{{baseUrl}}"], "path": ["api", "unidade", "v1", "unidades", "por-uf-localidade-penhor"],
+            "query": [{ "key": "sigla-uf", "value": "{{siglaUf}}" }, { "key": "localidade", "value": "Brasilia" }, { "key": "possui-penhor", "value": "S" }] } }
+        },
+        {
+          "name": "Unidades por telefone",
+          "request": { "method": "GET", "header": [], "url": {
+            "raw": "{{baseUrl}}/api/unidade/v1/unidades/por-telefone?ddd=61&numero-telefone=3206-1234",
+            "host": ["{{baseUrl}}"], "path": ["api", "unidade", "v1", "unidades", "por-telefone"],
+            "query": [{ "key": "ddd", "value": "61" }, { "key": "numero-telefone", "value": "3206-1234" }] } }
+        }
+      ]
+    },
+    {
+      "name": "v2",
+      "item": [
+        {
+          "name": "Unidades por UF e tipo (v2)",
+          "request": { "method": "GET", "header": [], "url": {
+            "raw": "{{baseUrl}}/api/unidade/v2/unidades/por-uf-tipo?sigla-uf={{siglaUf}}&codigo-tipo-unidade=1",
+            "host": ["{{baseUrl}}"], "path": ["api", "unidade", "v2", "unidades", "por-uf-tipo"],
+            "query": [{ "key": "sigla-uf", "value": "{{siglaUf}}" }, { "key": "codigo-tipo-unidade", "value": "1" }] } }
+        },
+        {
+          "name": "Unidades por código do tipo (paginado)",
+          "request": { "method": "GET", "header": [], "url": {
+            "raw": "{{baseUrl}}/api/unidade/v2/unidades/por-codigo-tipo?codigo-tipo-unidade=1&pagina=1",
+            "host": ["{{baseUrl}}"], "path": ["api", "unidade", "v2", "unidades", "por-codigo-tipo"],
+            "query": [{ "key": "codigo-tipo-unidade", "value": "1" }, { "key": "pagina", "value": "1" }] } }
+        },
+        {
+          "name": "Unidades por sigla do tipo (paginado)",
+          "request": { "method": "GET", "header": [], "url": {
+            "raw": "{{baseUrl}}/api/unidade/v2/unidades/por-sigla-tipo?sigla-tipo-unidade=AG&pagina=1",
+            "host": ["{{baseUrl}}"], "path": ["api", "unidade", "v2", "unidades", "por-sigla-tipo"],
+            "query": [{ "key": "sigla-tipo-unidade", "value": "AG" }, { "key": "pagina", "value": "1" }] } }
+        },
+        {
+          "name": "Unidade por número natural (v2)",
+          "request": { "method": "GET", "header": [], "url": {
+            "raw": "{{baseUrl}}/api/unidade/v2/unidades/por-numero-natural?numero-natural=12345",
+            "host": ["{{baseUrl}}"], "path": ["api", "unidade", "v2", "unidades", "por-numero-natural"],
+            "query": [{ "key": "numero-natural", "value": "12345" }] } }
+        }
+      ]
+    }
+  ]
+}

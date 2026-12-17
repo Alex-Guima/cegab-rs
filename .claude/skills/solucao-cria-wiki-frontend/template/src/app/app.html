@@ -1,0 +1,169 @@
+<a class="skip-link" href="#main-content" (click)="skipToContent($event)">Pular para o conteúdo</a>
+@if (switching()) {
+  <div class="busy-overlay" role="status" aria-live="assertive"><span class="hourglass" aria-hidden="true">⏳</span><span>Carregando {{ current().label }}…</span></div>
+}
+<div class="wiki-layout">
+  <aside class="sidebar" aria-label="Navegação da wiki">
+    <button class="brand" (click)="showModule()" [attr.aria-label]="'Início da wiki ' + config.portalTitle">
+      <span class="brand-mark">{{ config.brandMark }}</span><span>{{ config.organization }} <small>{{ config.subtitle }}</small></span>
+    </button>
+    <div class="sidebar-label">MENU</div>
+    <nav class="menu-tree" aria-label="Menu">
+      <button class="menu-toggle" [attr.aria-expanded]="communitiesOpen()" aria-controls="menu-comunidades" (click)="toggleCommunities()">
+        <span>{{ config.menu.group }}</span><span class="chevron" aria-hidden="true">{{ communitiesOpen() ? '▾' : '▸' }}</span>
+      </button>
+      @if (communitiesOpen()) {
+        <div id="menu-comunidades" class="submenu">
+          <button class="menu-toggle" [attr.aria-expanded]="programsOpen()" aria-controls="menu-programas-sociais" (click)="togglePrograms()">
+            <span>{{ config.menu.subgroup }}</span><span class="chevron" aria-hidden="true">{{ programsOpen() ? '▾' : '▸' }}</span>
+          </button>
+          @if (programsOpen()) {
+            <div id="menu-programas-sociais" class="submenu">
+              @for (item of socialPrograms; track item.id) {
+                <button class="module-link" [class.active]="application() === item.id" [attr.aria-current]="application() === item.id ? 'page' : null"
+                  [attr.aria-expanded]="application() === item.id && layersOpen()"
+                  (click)="toggleApplication(item.id)"><span>{{ item.label }}</span></button>
+                @if (application() === item.id && layersOpen()) {
+                  <div class="submenu" [attr.aria-label]="'Camadas ' + item.label" role="group">
+                    @for (part of layers; track part.id) {
+                      <button class="module-link" [class.active]="layer() === part.id" [attr.aria-current]="layer() === part.id ? 'page' : null"
+                        (click)="openApplication(item.id, part.id)"><span>{{ part.label }}</span></button>
+                    }
+                  </div>
+                }
+              }
+            </div>
+          }
+        </div>
+      }
+    </nav>
+    @if (application() && layer() && layersOpen()) {
+      <div class="sidebar-label">EXPLORAR DOCUMENTAÇÃO</div>
+      <button class="module-link" [class.active]="!module()" (click)="showModule()">
+        <span>Todos os documentos</span><span class="count">{{ catalog()?.documents?.length || 0 }}</span>
+      </button>
+      <nav aria-label="Módulos">
+        @for (item of modules(); track item.name) {
+          <button class="module-link" [class.active]="module() === item.name" (click)="showModule(item.name)">
+            <span>{{ item.name }}</span><span class="count">{{ item.count }}</span>
+          </button>
+        }
+      </nav>
+    }
+    <div class="sidebar-source">
+      <span class="source-dot"></span> Documentação do projeto
+      <strong>{{ application() ? current().source + (layer() ? '/' + layer() : '') : config.menu.group }}</strong>
+      <p>Arquitetura, requisitos, fluxos, dados e referências do legado.</p>
+    </div>
+  </aside>
+
+  <div class="workspace">
+    @if (!application()) {
+      <header class="topbar"><div class="portal-label">Wiki documental <span>/ {{ config.menu.group }}</span></div></header>
+      <main id="main-content" tabindex="-1">
+        <div class="empty-state"><span class="eyebrow">WIKI DOCUMENTAL</span><h1>Selecione uma aplicação</h1>
+          <p>Use o menu {{ config.menu.group }} › {{ config.menu.subgroup }} para abrir a documentação de uma aplicação.</p>
+          <button class="primary-button" (click)="openApplication(defaultApplication)">Abrir {{ socialPrograms[0].label }}</button></div>
+      </main>
+    } @else if (!layer()) {
+      <header class="topbar"><div class="portal-label">Wiki documental <span>/ {{ current().label }}</span></div></header>
+      <main id="main-content" tabindex="-1">
+        <div class="empty-state"><span class="eyebrow">{{ current().label }}</span><h1>Selecione uma camada</h1>
+          <p>Escolha {{ layerNames }} no menu para ver os documentos de {{ current().source }}.</p></div>
+      </main>
+    } @else {
+    <header class="topbar">
+      <div class="portal-label">Wiki documental <span>/ {{ current().label }} / {{ currentLayer().label }}</span></div>
+      <label class="search-box">
+        <span aria-hidden="true">⌕</span>
+        <input type="search" aria-label="Buscar nos documentos" placeholder="Buscar por título, conteúdo ou programa…"
+          [value]="query()" (input)="search($any($event.target).value)">
+      </label>
+      <span class="source-badge">FONTE LOCAL</span>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      @let selectedDocument = selected();
+      @if (loading()) {
+        <div class="empty-state" aria-live="polite"><span class="eyebrow">{{ current().label }} WIKI</span><h1>Preparando a base de conhecimento</h1><p>Carregando os documentos de {{ current().source }}…</p></div>
+      } @else if (error()) {
+        <div class="empty-state" role="alert"><h1>Conteúdo indisponível</h1><p>{{ error() }}</p><button class="primary-button" (click)="loadCatalog()">Tentar novamente</button></div>
+      } @else if (selectedDocument) {
+        @let doc = selectedDocument;
+        <div class="breadcrumbs"><button (click)="showModule()">Documentação</button><span>/</span><button (click)="showModule(doc.module)">{{ doc.module }}</button><span>/ {{ doc.category }}</span></div>
+        <div class="reader-layout">
+          <section class="reader">
+            <header class="document-header">
+              <div class="document-meta"><span class="tag">{{ doc.category }}</span><span>{{ doc.extension.toUpperCase() }}</span></div>
+              <h1>{{ doc.title }}</h1>
+              <p class="document-path">{{ current().source }} / {{ doc.id }}</p>
+              <div class="document-actions">
+                <a class="secondary-button" [href]="doc.assetUrl" download>Baixar original ↓</a>
+                <button class="secondary-button" (click)="copyLink()">{{ copied() ? 'Link copiado ✓' : 'Copiar link' }}</button>
+                <button class="text-button" (click)="showModule(doc.module)">← Documentos do módulo</button>
+              </div>
+            </header>
+            @if (documentLoading()) {
+              <p class="notice" aria-live="polite">Abrindo documento…</p>
+            } @else if (documentError()) {
+              <div class="notice" role="alert">{{ documentError() }} <button (click)="readLocation()">Tentar novamente</button></div>
+            } @else {
+              <wiki-document-viewer [source]="source()" [doc]="doc" [links]="documentLinks()" [section]="section()"
+                (navigate)="openDocument($event.id, $event.section)" />
+            }
+          </section>
+          @if (doc.headings.length) {
+            <aside class="toc" aria-label="Índice do documento">
+              <h2>NESTE DOCUMENTO</h2>
+              @for (heading of doc.headings; track heading.id) {
+                <a [href]="href(doc.id, heading.id)" [class.nested]="heading.level > 2"
+                  [class.current]="section() === heading.id" (click)="openDocument(doc.id, heading.id, $event)">{{ heading.text }}</a>
+              }
+            </aside>
+          }
+        </div>
+      } @else {
+        <section class="catalog-header">
+          <span class="eyebrow">CONHECIMENTO QUE CONECTA</span>
+          <h1>{{ module() || 'Documentação ' + current().label }}</h1>
+          <p>Explore as especificações, decisões e referências técnicas do {{ current().label }} em um só lugar.</p>
+          <div class="catalog-stats"><span><strong>{{ catalog()?.documents?.length || 0 }}</strong> documentos</span><span><strong>{{ modules().length }}</strong> módulos</span><span class="source-detail">Fonte: <strong>{{ current().source }}</strong></span></div>
+        </section>
+        @if (documentError()) { <p class="notice" role="alert">{{ documentError() }}</p> }
+        @if (!module() && !query() && !category()) {
+          <section class="module-grid" aria-label="Áreas de conhecimento">
+            @for (item of modules(); track item.name; let index = $index) {
+              <button class="module-card" (click)="showModule(item.name)">
+                <span class="module-icon">{{ index + 1 < 10 ? '0' : '' }}{{ index + 1 }}</span>
+                <strong>{{ item.name }}</strong><span>{{ item.count }} documentos <span aria-hidden="true">↗</span></span>
+              </button>
+            }
+          </section>
+        }
+        <section class="documents-section" aria-label="Documentos disponíveis">
+          <div class="section-toolbar">
+            <div><h2>{{ query() ? 'Resultados da busca' : 'Biblioteca de documentos' }}</h2><p>{{ filtered().length }} documentos{{ module() ? ' neste módulo' : ' disponíveis' }}</p></div>
+            <label class="category-filter">Categoria
+              <select [value]="category()" (change)="changeCategory($any($event.target).value)">
+                <option value="">Todas as categorias</option>
+                @for (name of categories(); track name) { <option [value]="name">{{ name }}</option> }
+              </select>
+            </label>
+          </div>
+          @for (doc of visible(); track doc.id) {
+            <a class="document-row" [href]="href(doc.id)" (click)="openDocument(doc.id, '', $event)">
+              <span class="file-icon">{{ doc.extension.toUpperCase() }}</span>
+              <span class="document-summary"><strong>{{ doc.title }}</strong><span class="result-path">{{ doc.id }}</span><span class="excerpt">{{ doc.excerpt }}</span></span>
+              <span class="tag">{{ doc.category }}</span><span class="row-arrow" aria-hidden="true">→</span>
+            </a>
+          } @empty {
+            <div class="empty-state"><h3>Nenhum documento encontrado</h3><p>Tente outro termo ou selecione outra categoria.</p><button class="secondary-button" (click)="showModule()">Limpar filtros</button></div>
+          }
+          @if (filtered().length > limit()) { <button class="load-more secondary-button" (click)="showMore()">Mostrar mais documentos ({{ filtered().length - limit() }})</button> }
+        </section>
+        <footer class="catalog-footer">{{ current().label }} · Wiki documental <span>Conteúdo preservado a partir dos arquivos de {{ current().source }}</span></footer>
+      }
+    </main>
+    }
+  </div>
+</div>

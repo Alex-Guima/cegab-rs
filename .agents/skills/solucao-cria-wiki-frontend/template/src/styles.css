@@ -1,0 +1,38 @@
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #f6f8fb; color: #253e51; font-family: 'Segoe UI', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+button, input, select { font-family: inherit; }
+button, select { cursor: pointer; }
+button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid #3599bc; outline-offset: 3px; }
+.skip-link { position: absolute; top: -60px; left: 16px; z-index: 100; background: white; padding: 12px; color: #176987; }
+.skip-link:focus { top: 10px; }
+.primary-button, .secondary-button { display: inline-block; border: 1px solid #cedde7; border-radius: 6px; padding: 9px 13px; font-size: 11px; text-decoration: none; color: #326680; background: white; }
+.primary-button { color: white; background: #1e759a; border-color: #1e759a; }
+.secondary-button:hover { background: #edf6fa; }
+.text-button { color: #497e97; font-size: 11px; padding: 8px 0; border: 0; background: none; }
+.notice { font-size: 13px; color: #795c20; background: #fff7df; border: 1px solid #eedeb6; border-radius: 6px; padding: 16px; line-height: 1.7; }
+.markdown-body { font-size: 14px; line-height: 1.85; color: #344d60; overflow-wrap: anywhere; }
+.markdown-body > :first-child { margin-top: 0; }
+.markdown-body h1, .markdown-body h2, .markdown-body h3, .markdown-body h4 { color: #203d53; line-height: 1.45; margin: 28px 0 15px; scroll-margin-top: 24px; }
+.markdown-body h1 { font-size: 26px; }
+.markdown-body h2 { font-size: 21px; padding-bottom: 10px; border-bottom: 1px solid #e1e8ef; }
+.markdown-body h3 { font-size: 17px; }
+.markdown-body p { margin: 14px 0; }
+.markdown-body a { color: #187ba1; text-underline-offset: 3px; }
+.markdown-body .broken-link { color: #986827; text-decoration: underline dotted; cursor: help; }
+.markdown-body pre { background: #f1f5f9; border: 1px solid #dfe7ef; border-radius: 8px; padding: 18px; overflow: auto; line-height: 1.65; font-size: 12px; max-height: 75vh; }
+.markdown-body code { font-family: Consolas, 'Cascadia Code', monospace; font-size: .9em; background: #edf3f7; padding: 2px 5px; border-radius: 4px; }
+.markdown-body pre code { background: none; padding: 0; font-size: inherit; white-space: pre; overflow-wrap: normal; }
+.source-line { display: block; min-height: 1.65em; white-space: pre; scroll-margin-top: 24px; }
+.source-line::before { content: attr(data-line); display: inline-block; width: 4em; padding-right: 1.5em; color: #73899c; text-align: right; user-select: none; }
+.source-line.cited-line { background: #fff0b8; color: #47390e; }
+.markdown-body table { display: block; width: 100%; max-width: 100%; overflow: auto; border-collapse: collapse; font-size: 12px; margin: 20px 0; }
+.markdown-body th, .markdown-body td { border: 1px solid #dbe4ec; padding: 9px 12px; text-align: left; min-width: 90px; }
+.markdown-body th { background: #f0f5f9; color: #2d526c; }
+.markdown-body tr:nth-child(even) { background: #f8fafc; }
+.markdown-body blockquote { border-left: 3px solid #5cabc5; margin-left: 0; padding: 4px 18px; color: #557588; background: #f1f8fb; }
+.markdown-body img { max-width: 100%; height: auto; border-radius: 6px; }
+.markdown-body hr { border: 0; border-top: 1px solid #e0e8ef; margin: 28px 0; }
+.mermaid-diagram { margin: 24px 0; padding: 18px; background: #fafcfe; border: 1px solid #e0e8ef; border-radius: 8px; overflow: auto; }
+.mermaid-diagram svg { display: block; min-width: 500px; max-width: 100%; height: auto; margin: auto; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

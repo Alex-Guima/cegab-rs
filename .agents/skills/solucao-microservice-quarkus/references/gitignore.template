@@ -1,0 +1,99 @@
+# ==========================================
+# Compilação e Artefatos de Build (Maven / Quarkus)
+# ==========================================
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# ==========================================
+# Logs e Execução Local / Processos
+# ==========================================
+*.log
+*.log.*
+.${PROJECT_ID}-backend.pid
+.${PROJECT_ID}-backend.out.log
+.${PROJECT_ID}-backend.err.log
+start.ps1
+stop.ps1
+
+# ==========================================
+# Configurações Locais e Credenciais / Segredos
+# ==========================================
+application-local.properties
+application-local.yml
+application-local.yaml
+.env
+.env.*
+*.local
+credentials.json
+secring.*
+
+# ==========================================
+# IDEs e Editores
+# ==========================================
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Eclipse
+.project
+.classpath
+.settings/
+bin/
+
+# Visual Studio Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+
+# NetBeans
+nbproject/private/
+build/
+nbbuild/
+dist/
+nbdist/
+.nb-gradle/
+
+# ==========================================
+# Arquivos do Sistema Operacional
+# ==========================================
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Linux
+*~
+.directory
+
+# ==========================================
+# Artefatos Temporários, Assistentes de IA e Scratchpads
+# ==========================================
+tmp/
+temp/
+.agents/
+.claude/
+.solucao/
+AGENTS.md
+CLAUDE.md
+_sdd/
+_${PROJECT_ID}_sdd/
