@@ -1,0 +1,11 @@
+[package]
+name = "etl-transforms"
+description = "Stateless batch transforms for the Motor ETL engine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+etl-core.workspace = true
+arrow.workspace = true

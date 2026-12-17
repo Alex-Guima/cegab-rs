@@ -1,0 +1,19 @@
+# Target shape of a pipeline file (not parsed yet).
+name: orders_daily
+execution:
+  parallelism: 8
+  memory_limit_mb: 1024
+source:
+  type: postgres
+  url: ${ORDERS_DB_URL}
+  query: SELECT id, customer_id, amount, created_at FROM orders
+  partition_column: id
+  batch_size: 8192
+transforms:
+  - type: filter
+    predicate: "amount > 100"
+  - type: select
+    columns: [id, customer_id, amount as total, created_at]
+sink:
+  type: parquet
+  path: out/orders

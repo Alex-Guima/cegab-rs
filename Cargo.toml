@@ -1,0 +1,30 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+rust-version = "1.85"
+
+[workspace.dependencies]
+etl-core = { path = "crates/etl-core" }
+etl-sources = { path = "crates/etl-sources" }
+etl-transforms = { path = "crates/etl-transforms" }
+etl-sinks = { path = "crates/etl-sinks" }
+etl-config = { path = "crates/etl-config" }
+
+arrow = { version = "60.2", default-features = false, features = ["csv"] }
+parquet = { version = "60.2", default-features = false, features = ["arrow", "snap", "zstd"] }
+tokio = { version = "1.54", features = ["rt-multi-thread", "macros", "sync", "time"] }
+futures = "0.3"
+async-trait = "0.1"
+thiserror = "2"
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+serde_yaml_ng = "0.10"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+clap = { version = "4.6", features = ["derive"] }
+tokio-postgres = "0.7"
