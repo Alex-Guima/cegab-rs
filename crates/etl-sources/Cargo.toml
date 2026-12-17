@@ -1,0 +1,28 @@
+[package]
+name = "etl-sources"
+description = "Sources for the Motor ETL engine: databases, Kafka, files"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[features]
+default = ["postgres"]
+postgres = ["dep:tokio-postgres"]
+mysql = []
+kafka = []
+files = []
+
+[dependencies]
+etl-core.workspace = true
+arrow.workspace = true
+async-trait.workspace = true
+futures.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tokio-postgres = { workspace = true, optional = true }
+
+[dev-dependencies]
+arrow = { workspace = true, features = ["prettyprint"] }
+tokio = { workspace = true }
+tokio-postgres = { workspace = true }
