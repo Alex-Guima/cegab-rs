@@ -8,10 +8,14 @@ Motor ETL: an ETL engine in Rust on Apache Arrow, with its own execution engine
 | Piece | State |
 |---|---|
 | PostgreSQL source | Working: schema from the query, key-range partitions, server-side cursor, Arrow batches |
-| Runtime, memory pool | Signatures only (`todo!()`) |
-| Filter, select | Signatures only |
+| Memory pool | Working: byte budget with backpressure, FIFO waiters, oversized requests clamped |
+| Select | Working: keep, reorder and rename columns without copying data |
+| Runtime | Signatures only (`todo!()`) |
+| Filter | Signatures only |
 | Parquet sink | Signatures only |
 | YAML config, CLI | Signatures only |
+
+Implementation plan (Portuguese): [docs/PLANO_IMPLEMENTACAO.md](docs/PLANO_IMPLEMENTACAO.md).
 
 ## Crates
 
