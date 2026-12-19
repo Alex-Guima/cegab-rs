@@ -43,6 +43,9 @@ pub fn temp_dir(tag: &str) -> PathBuf {
 /// Columns: `id int8 primary key`, `customer_id int8`, `amount numeric(12,2)` (null when
 /// `id % 10 = 0`, otherwise `id % 300`), `created_at timestamptz`, `cpf`, `email`,
 /// `telefone` (text; `cpf` is null when `id % 7 = 0`).
+///
+/// The `numeric(12,2)` cast wraps the whole `CASE`: a `CASE` drops the type modifier of its
+/// branches, so a cast inside it would leave `amount` as unconstrained `numeric` (read as Utf8).
 pub async fn create_orders(url: &str, rows: i64) -> String {
     let table = unique("etl_e2e_orders");
     let client = connect(url).await;
@@ -51,7 +54,7 @@ pub async fn create_orders(url: &str, rows: i64) -> String {
             "CREATE TABLE {table} AS
              SELECT g::int8 AS id,
                     (g % 1000)::int8 AS customer_id,
-                    CASE WHEN g % 10 = 0 THEN NULL ELSE (g % 300)::numeric(12,2) END AS amount,
+                    (CASE WHEN g % 10 = 0 THEN NULL ELSE g % 300 END)::numeric(12,2) AS amount,
                     timestamptz '2026-01-01 00:00:00+00' + g * interval '1 second' AS created_at,
                     CASE WHEN g % 7 = 0 THEN NULL ELSE lpad((g % 1000)::text, 11, '0') END AS cpf,
                     'user' || g || '@exemplo.com' AS email,

@@ -39,3 +39,4 @@
 {"ts": "2026-12-19T19:46:58Z", "action": "T013", "status": "corrected", "files": ["crates/etl-transforms/src/predicate.rs"], "note": "clippy manual_inspect nos testes"}
 {"ts": "2026-12-19T19:46:58Z", "action": "T033", "status": "corrected", "files": ["crates/etl-cli/src/main.rs"], "note": "log inicial com o nome da pipeline (RF-11); cores ANSI só em terminal"}
 {"ts": "2026-12-19T19:46:58Z", "action": "T034", "status": "corrected", "files": ["crates/etl-cli/Cargo.toml"], "note": "parquet como dev-dependency para ler os arquivos nos testes"}
+{"ts": "2026-12-19T20:22:05Z", "action": "T008", "status": "corrected", "files": ["crates/etl-cli/tests/support/mod.rs"], "note": "cast numeric(12,2) movido para fora do CASE: o CASE descarta o modificador de tipo e amount virava Utf8, quebrando 6 testes e2e na CI"}
