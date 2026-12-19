@@ -1,0 +1,42 @@
+{"ts": "2026-12-19T19:08:00Z", "action": "T001", "status": "done", "files": ["Cargo.toml"]}
+{"ts": "2026-12-19T19:09:42Z", "action": "T002", "status": "done", "files": ["crates/etl-transforms/Cargo.toml"]}
+{"ts": "2026-12-19T19:09:42Z", "action": "T003", "status": "done", "files": ["crates/etl-sinks/Cargo.toml"]}
+{"ts": "2026-12-19T19:09:42Z", "action": "T004", "status": "done", "files": ["crates/etl-cli/Cargo.toml"]}
+{"ts": "2026-12-19T19:09:42Z", "action": "T005", "status": "done", "files": ["crates/etl-transforms/src/lib.rs", "crates/etl-transforms/src/predicate.rs", "crates/etl-transforms/src/mask.rs"]}
+{"ts": "2026-12-19T19:15:08Z", "action": "T009", "status": "done", "files": ["crates/etl-core/src/memory.rs"]}
+{"ts": "2026-12-19T19:15:08Z", "action": "T010", "status": "done", "files": ["crates/etl-core/src/memory.rs"]}
+{"ts": "2026-12-19T19:18:57Z", "action": "T011", "status": "done", "files": ["crates/etl-transforms/src/predicate.rs"]}
+{"ts": "2026-12-19T19:18:57Z", "action": "T012", "status": "done", "files": ["crates/etl-transforms/src/predicate.rs", "crates/etl-transforms/Cargo.toml"]}
+{"ts": "2026-12-19T19:18:57Z", "action": "T013", "status": "done", "files": ["crates/etl-transforms/src/predicate.rs"]}
+{"ts": "2026-12-19T19:19:52Z", "action": "T014", "status": "done", "files": ["crates/etl-transforms/src/filter.rs"]}
+{"ts": "2026-12-19T19:19:52Z", "action": "T015", "status": "done", "files": ["crates/etl-transforms/src/select.rs"]}
+{"ts": "2026-12-19T19:20:12Z", "action": "T016", "status": "done", "files": ["crates/etl-transforms/src/mask.rs"]}
+{"ts": "2026-12-19T19:23:10Z", "action": "T017", "status": "done", "files": ["crates/etl-sinks/src/parquet.rs"]}
+{"ts": "2026-12-19T19:23:10Z", "action": "T018", "status": "done", "files": ["crates/etl-sinks/src/parquet.rs"]}
+{"ts": "2026-12-19T19:23:10Z", "action": "T019", "status": "done", "files": ["crates/etl-sinks/src/parquet.rs"]}
+{"ts": "2026-12-19T19:24:14Z", "action": "T007", "status": "done", "files": ["crates/etl-sinks/tests/support/mod.rs"]}
+{"ts": "2026-12-19T19:24:14Z", "action": "T020", "status": "done", "files": ["crates/etl-sinks/tests/parquet.rs"]}
+{"ts": "2026-12-19T19:27:53Z", "action": "T006", "status": "done", "files": ["crates/etl-core/tests/support/mod.rs"]}
+{"ts": "2026-12-19T19:27:53Z", "action": "T021", "status": "done", "files": ["crates/etl-core/src/runtime.rs"]}
+{"ts": "2026-12-19T19:27:53Z", "action": "T022", "status": "done", "files": ["crates/etl-core/src/runtime.rs"]}
+{"ts": "2026-12-19T19:27:53Z", "action": "T023", "status": "done", "files": ["crates/etl-core/src/runtime.rs"]}
+{"ts": "2026-12-19T19:27:53Z", "action": "T024", "status": "done", "files": ["crates/etl-core/src/runtime.rs"]}
+{"ts": "2026-12-19T19:27:53Z", "action": "T025", "status": "done", "files": ["crates/etl-core/tests/runtime.rs"]}
+{"ts": "2026-12-19T19:36:09Z", "action": "T026", "status": "done", "files": ["crates/etl-config/src/env.rs"]}
+{"ts": "2026-12-19T19:36:09Z", "action": "T027", "status": "done", "files": ["crates/etl-config/src/spec.rs"]}
+{"ts": "2026-12-19T19:36:09Z", "action": "T028", "status": "done", "files": ["crates/etl-config/src/lib.rs"]}
+{"ts": "2026-12-19T19:36:09Z", "action": "T029", "status": "done", "files": ["crates/etl-config/src/lib.rs", "crates/etl-transforms/src/mask.rs"]}
+{"ts": "2026-12-19T19:36:09Z", "action": "T030", "status": "done", "files": ["crates/etl-config/tests/config.rs"]}
+{"ts": "2026-12-19T19:40:02Z", "action": "T031", "status": "done", "files": ["crates/etl-cli/src/main.rs"]}
+{"ts": "2026-12-19T19:40:02Z", "action": "T032", "status": "done", "files": ["crates/etl-cli/src/main.rs", "crates/etl-cli/src/report.rs"]}
+{"ts": "2026-12-19T19:40:02Z", "action": "T033", "status": "done", "files": ["crates/etl-cli/src/main.rs", "crates/etl-cli/Cargo.toml", "Cargo.toml"]}
+{"ts": "2026-12-19T19:41:18Z", "action": "T008", "status": "done", "files": ["crates/etl-cli/tests/support/mod.rs"]}
+{"ts": "2026-12-19T19:41:18Z", "action": "T034", "status": "done", "files": ["crates/etl-cli/tests/e2e.rs"]}
+{"ts": "2026-12-19T19:41:18Z", "action": "T035", "status": "done", "files": ["crates/etl-cli/tests/signals.rs"]}
+{"ts": "2026-12-19T19:42:45Z", "action": "T036", "status": "done", "files": ["examples/pipeline.yaml"]}
+{"ts": "2026-12-19T19:42:45Z", "action": "T037", "status": "done", "files": ["README.md"]}
+{"ts": "2026-12-19T19:42:45Z", "action": "T038", "status": "done", "files": ["examples/bench/orders_synthetic.sql", "_solucao_forward/001-mvp-motor-etl/benchmark.md"]}
+{"ts": "2026-12-19T19:46:58Z", "action": "T013", "status": "corrected", "files": ["crates/etl-transforms/src/predicate.rs"], "note": "clippy manual_inspect nos testes"}
+{"ts": "2026-12-19T19:46:58Z", "action": "T033", "status": "corrected", "files": ["crates/etl-cli/src/main.rs"], "note": "log inicial com o nome da pipeline (RF-11); cores ANSI só em terminal"}
+{"ts": "2026-12-19T19:46:58Z", "action": "T034", "status": "corrected", "files": ["crates/etl-cli/Cargo.toml"], "note": "parquet como dev-dependency para ler os arquivos nos testes"}
+{"ts": "2026-12-19T20:22:05Z", "action": "T008", "status": "corrected", "files": ["crates/etl-cli/tests/support/mod.rs"], "note": "cast numeric(12,2) movido para fora do CASE: o CASE descarta o modificador de tipo e amount virava Utf8, quebrando 6 testes e2e na CI"}
