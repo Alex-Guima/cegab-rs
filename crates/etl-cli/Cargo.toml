@@ -13,8 +13,14 @@ path = "src/main.rs"
 [dependencies]
 etl-core.workspace = true
 etl-config.workspace = true
-anyhow.workspace = true
 clap.workspace = true
 tokio.workspace = true
 tracing.workspace = true
 tracing-subscriber.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+tokio = { workspace = true }
+tokio-postgres = { workspace = true }
+parquet = { workspace = true }

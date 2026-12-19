@@ -1,4 +1,5 @@
-# Target shape of a pipeline file (not parsed yet).
+# A pipeline file: `etl validate examples/pipeline.yaml`, then `etl run examples/pipeline.yaml`.
+# Format: _solucao_forward/001-mvp-motor-etl/interfaces/pipeline-yaml.md
 name: orders_daily
 execution:
   parallelism: 8
@@ -14,6 +15,10 @@ transforms:
     predicate: "amount > 100"
   - type: select
     columns: [id, customer_id, amount as total, created_at]
+# cpf, email and telefone are always masked (HMAC-SHA-256 with ETL_MASK_SECRET) when
+# they reach the output. List other personal-data columns here:
+# masking:
+#   columns: [nome_mae]
 sink:
   type: parquet
   path: out/orders

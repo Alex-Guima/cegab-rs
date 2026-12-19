@@ -17,14 +17,17 @@ etl-config = { path = "crates/etl-config" }
 
 arrow = { version = "60.2", default-features = false, features = ["csv"] }
 parquet = { version = "60.2", default-features = false, features = ["arrow", "snap", "zstd"] }
-tokio = { version = "1.54", features = ["rt-multi-thread", "macros", "sync", "time"] }
+tokio = { version = "1.54", features = ["rt-multi-thread", "macros", "sync", "time", "signal"] }
 futures = "0.3"
 async-trait = "0.1"
 thiserror = "2"
-anyhow = "1"
 serde = { version = "1", features = ["derive"] }
 serde_yaml_ng = "0.10"
+serde_json = "1"
+hmac = "0.13"
+sha2 = "0.11"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
 tracing = "0.1"
-tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
 clap = { version = "4.6", features = ["derive"] }
 tokio-postgres = "0.7"
